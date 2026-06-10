@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAFINAC 2026 — G.S. María Auxiliadora N° 033</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:   #1B5E3B;
+    --sage:     #4CAF7D;
+    --bark:     #E87000;
+    --sand:     #FFFBF4;
+    --ember:    #E03E1A;
+    --smoke:    #F0F7F3;
+    --ink:      #0F1F17;
+    --mist:     #B8D4C4;
+  }
+
+  html { scroll-behavior: smooth; font-size: 17px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--forest);
+    color: var(--sand);
+    padding: 60px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 80%, rgba(139,105,20,.25) 0%, transparent 50%),
+      radial-gradient(circle at 85% 20%, rgba(107,140,110,.2) 0%, transparent 45%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath d='M0,60 L0,45 L20,20 L40,45 L40,35 L65,8 L90,35 L90,45 L110,25 L130,45 L150,30 L170,48 L200,60Z' fill='%232C4A2E' opacity='.7'/%3E%3Cpath d='M180,60 L180,40 L210,12 L240,40 L240,30 L270,5 L300,30 L310,50 L340,28 L370,50 L400,35 L420,55 L450,60Z' fill='%232C4A2E' opacity='.5'/%3E%3Cpath d='M900,60 L900,42 L930,16 L960,42 L980,30 L1010,8 L1040,30 L1060,48 L1090,22 L1120,48 L1140,38 L1170,52 L1200,60Z' fill='%232C4A2E' opacity='.6'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+
+  .hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 12vw, 80px);
+    font-weight: 900;
+    line-height: 1.02;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--bark);
+    -webkit-text-stroke: 1px var(--bark);
+  }
+
+  .hero-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--mist);
+    margin-top: 20px;
+    letter-spacing: .04em;
+    line-height: 1.6;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .badge {
+    background: rgba(242,234,211,.12);
+    border: 1px solid rgba(242,234,211,.25);
+    color: var(--sand);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .06em;
+    padding: 8px 16px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .badge.accent { background: var(--ember); border-color: var(--ember); }
+
+  /* ── STATUS BANNER ── */
+  .status-banner {
+    background: var(--bark);
+    color: var(--sand);
+    text-align: center;
+    padding: 16px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    line-height: 1.5;
+  }
+  .status-banner span { opacity: .8; font-weight: 400; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--mist); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--mist);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  /* ── FECHAS ── */
+  .dates-card {
+    background: var(--forest);
+    color: var(--sand);
+    padding: 28px 20px;
+    border-radius: 4px;
+    display: flex;
+    gap: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .date-block {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 16px 16px;
+  }
+  .date-block + .date-block {
+    border-left: 1px solid rgba(242,234,211,.2);
+  }
+
+  .date-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+
+  .date-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 48px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--sand);
+  }
+
+  .date-month {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--mist);
+    margin-top: 6px;
+    letter-spacing: .08em;
+    line-height: 1.4;
+  }
+
+  .date-arrow {
+    font-size: 20px;
+    color: var(--bark);
+    padding: 0 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  /* ── PAGOS ── */
+  .pay-grid {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 24px;
+  }
+
+  .pay-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 16px 18px;
+    background: var(--smoke);
+    font-size: 15px;
+  }
+  .pay-row:first-child { border-radius: 4px 4px 0 0; }
+  .pay-row:last-child  { border-radius: 0 0 4px 4px; }
+  .pay-row.paid { background: var(--forest); color: var(--sand); }
+  .pay-row.paid .pay-date { color: var(--sage); }
+
+  .pay-name { font-weight: 500; }
+  .pay-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--sage);
+    white-space: nowrap;
+  }
+  .pay-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .pay-row.paid .pay-amount { color: var(--bark); }
+  .pay-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--bark);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+  .pay-total {
+    background: var(--ink);
+    color: var(--sand);
+    padding: 18px 20px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .pay-total-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+  .pay-total-amount { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--sand); }
+
+  .bank-box {
+    margin-top: 20px;
+    border: 1px solid var(--mist);
+    border-radius: 4px;
+    padding: 20px;
+    background: white;
+  }
+  .bank-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 16px;
+  }
+  .bank-line {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 10px;
+    font-size: 15px;
+    flex-wrap: wrap;
+  }
+  .bank-key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--sage);
+    min-width: 64px;
+    flex-shrink: 0;
+  }
+  .bank-val { font-weight: 500; word-break: break-all; }
+  .bank-alias {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--forest);
+    letter-spacing: .05em;
+  }
+
+  /* ── SERVICIOS ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .service-card {
+    background: white;
+    border: 1px solid var(--mist);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .service-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 12px;
+  }
+
+  .service-list {
+    list-style: none;
+    font-size: 15px;
+    color: #444;
+    line-height: 1.8;
+  }
+
+  .service-list li::before {
+    content: '—';
+    margin-right: 8px;
+    color: var(--mist);
+  }
+
+  /* ── ACTIVIDADES ── */
+  .act-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .act-col-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    border-radius: 2px;
+  }
+  .act-col-label.included { background: var(--forest); color: var(--sand); }
+  .act-col-label.extra    { background: var(--mist);   color: var(--forest); }
+
+  .act-item {
+    font-size: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--smoke);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .act-item::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--sage);
+  }
+  .act-item.extra::before { background: var(--bark); }
+
+  /* ── PENDIENTES ── */
+  .pending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pending-item {
+    background: white;
+    border-left: 3px solid var(--ember);
+    padding: 16px 20px;
+    font-size: 15px;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.6;
+  }
+  .pending-item strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--ember);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ── NORMAS ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px;
+  }
+  .rule-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--smoke);
+  }
+  .rule-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--mist);
+    padding-top: 2px;
+    min-width: 24px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--mist);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+  .footer-contact {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: .06em;
+    color: var(--sage);
+    line-height: 1.8;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    html { font-size: 16px; }
+
+    .hero { padding: 40px 18px 48px; }
+    .hero-eyebrow { font-size: 11px; }
+    .hero-sub { font-size: 13px; }
+
+    .status-banner { font-size: 12px; padding: 14px 16px; }
+
+    .container { padding: 0 16px; }
+    section { padding: 36px 0; }
+
+    .dates-card {
+      flex-direction: column;
+      padding: 20px 16px;
+      gap: 0;
+    }
+    .date-block { width: 100%; min-width: unset; border-left: none !important; border-top: 1px solid rgba(242,234,211,.15); padding: 14px 8px; }
+    .date-block:first-child { border-top: none; }
+    .date-arrow { transform: rotate(90deg); padding: 8px 0; align-self: center; }
+
+    .pay-row {
+      grid-template-columns: 1fr auto;
+      font-size: 14px;
+      padding: 14px 14px;
+    }
+    .pay-date { display: none; }
+    .pay-amount { font-size: 14px; }
+    .pay-total { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .pay-total-amount { font-size: 26px; }
+
+    .bank-line { flex-direction: column; gap: 2px; margin-bottom: 14px; }
+    .bank-val { font-size: 13px; }
+    .bank-alias { font-size: 15px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .service-list { font-size: 14px; }
+
+    .act-grid { grid-template-columns: 1fr; }
+    .act-item { font-size: 14px; }
+
+    .rules-grid { grid-template-columns: 1fr; }
+    .rule-item { font-size: 14px; }
+
+    .pending-item { font-size: 14px; padding: 14px 16px; }
+
+    .footer-contact { font-size: 12px; letter-spacing: .03em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Grupo Scout María Auxiliadora N° 033 — Berisso</div>
+    <h1>CAFINAC<br><em>2026</em></h1>
+    <p class="hero-sub">Complejo Turístico La Serrana · Nogolí, San Luis · 7 noches</p>
+    <div class="hero-badges">
+      <span class="badge accent">✓ Seña pagada</span>
+      <span class="badge">4–10 Enero 2027</span>
+      <span class="badge">90 personas</span>
+      <span class="badge">Subcampo Acacias</span>
+    </div>
+  </div>
+</header>
+
+<div class="status-banner">
+  🌲 Las primeras 3 semanas de enero el complejo está reservado <span>exclusivamente para grupos scouts</span>
+</div>
+
+<main>
+
+  <!-- FECHAS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Calendario</div>
+      <div class="dates-card">
+        <div class="date-block">
+          <div class="date-label">Ingreso</div>
+          <div class="date-big">04</div>
+          <div class="date-month">Enero 2027 · 09:00 hs</div>
+        </div>
+        <div class="date-arrow">→</div>
+        <div class="date-block">
+          <div class="date-label">Egreso</div>
+          <div class="date-big">10</div>
+          <div class="date-month">Enero 2027 · 12:00 hs</div>
+        </div>
+        <div class="date-arrow">→</div>
+        <div class="date-block">
+          <div class="date-label">Duración</div>
+          <div class="date-big">7</div>
+          <div class="date-month">noches / 7 días</div>
+        </div>
+      </div>
+      <p style="font-size:13px; color:#555; margin-top:16px; font-family:'IBM Plex Mono',monospace;">✓ Confirmado — del 4 al 10 de enero. Nos vamos al mediodía del 10.</p>
+    </div>
+  </section>
+
+  <!-- PAGOS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Financiamiento</div>
+      <h2>Estructura de pagos</h2>
+
+      <div class="pay-grid">
+        <div class="pay-row paid">
+          <span class="pay-name">1ª Seña <span class="pay-tag">Pagada</span></span>
+          <span class="pay-date">1 Jun 2026</span>
+          <span class="pay-amount">$2.490.000</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-name">2ª Cuota</span>
+          <span class="pay-date">5 Sep 2026</span>
+          <span class="pay-amount">~$2.490.000</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-name">Saldo final <em style="font-size:11px;opacity:.6">(ajustado por IPC)</em></span>
+          <span class="pay-date">15 Dic 2026</span>
+          <span class="pay-amount">A confirmar</span>
+        </div>
+      </div>
+
+      <div class="pay-total" style="margin-top:2px">
+        <div>
+          <div class="pay-total-label">Total base (90 personas)</div>
+          <div style="font-size:12px; color:#aaa; margin-top:4px; font-family:'IBM Plex Mono',monospace;">$7.470.000 + IVA $1.568.662</div>
+        </div>
+        <div class="pay-total-amount">$9.038.662</div>
+      </div>
+
+      <div style="margin-top:12px; font-size:13px; color:#888; font-family:'IBM Plex Mono',monospace; padding: 10px 0;">
+        $13.833 / persona / noche &nbsp;·&nbsp; $83.000 por persona (programa completo) &nbsp;·&nbsp; Tarjetas/billeteras: +10%
+      </div>
+
+      <div class="bank-box">
+        <div class="bank-title">Datos bancarios — LECOR SAS</div>
+        <div class="bank-line">
+          <span class="bank-key">Alias</span>
+          <span class="bank-alias">TRIO.CAMARA.MISION</span>
+        </div>
+        <div class="bank-line">
+          <span class="bank-key">CBU</span>
+          <span class="bank-val">0110478720047800757408</span>
+        </div>
+        <div class="bank-line">
+          <span class="bank-key">Cuenta</span>
+          <span class="bank-val">CC$ N° 32404780075740 — Banco Nación</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Subcampo Acacias — exclusivo del grupo</div>
+      <h2>Qué incluye nuestro sector</h2>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">🚿</span>
+          <div class="service-title">Baños exclusivos</div>
+          <ul class="service-list">
+            <li>Mujeres: 4 duchas box, 4 inodoros, piletón</li>
+            <li>Hombres: 4 duchas, 4 inodoros, 2 mingitorios</li>
+            <li>Agua caliente 24 hs (tronquera a leña)</li>
+            <li>Energía eléctrica y espejo</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🍳</span>
+          <div class="service-title">Quincho / Cocina</div>
+          <ul class="service-list">
+            <li>Pérgola cerrada de 12 metros</li>
+            <li>Horno chileno a leña + asador</li>
+            <li>Mesada exterior + piletón de lavado</li>
+            <li>Bancos de rollizos y caballetes</li>
+            <li>Anafe + heladera + freezer chico ✓</li>
+            <li>2 garrafas de 10 kg cargadas incluidas (recarga a cargo del grupo)</li>
+            <li>⚠️ Horno pizzero adicional: a confirmar disponibilidad</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">❄️</span>
+          <div class="service-title">Logística de frío</div>
+          <ul class="service-list">
+            <li>Heladera + freezer chico en el subcampo</li>
+            <li>A 40–50m: estructura compartida con Aguaribay y Olivos (mayor capacidad)</li>
+            <li>Gestión de frío adicional desde el salón principal (proveedores, perecederos)</li>
+            <li>Agua potable/bidones desde la torre de servicios</li>
+          </ul>
+        </div>
+          <div class="service-title">Fogón y exterior</div>
+          <ul class="service-list">
+            <li>Área de fogón exclusiva con manguera y protocolo</li>
+            <li>Provisión diaria de leña</li>
+            <li>Área parquizada y forestada</li>
+            <li>Sectores demarcados con ronda de troncos</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">📡</span>
+          <div class="service-title">Servicios generales</div>
+          <ul class="service-list">
+            <li>Wi-Fi (clave administrada por el grupo)</li>
+            <li>Iluminación interna y externa</li>
+            <li>Tomas de corriente</li>
+            <li>Recolección diaria de residuos</li>
+            <li>Limpieza de baños (1 vez/día)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDADES -->
+  <section>
+    <div class="container">
+      <div class="section-label">Programa</div>
+      <h2>Actividades disponibles</h2>
+      <div class="act-grid">
+        <div>
+          <div class="act-col-label included">Incluidas en el contrato</div>
+          <div class="act-item">2 piscinas con solarium (turnos 9:30–21:00 hs)</div>
+          <div class="act-item">2 canchas de fútbol 9</div>
+          <div class="act-item">1 cancha de fútbol 5</div>
+          <div class="act-item">2 canchas de voley</div>
+          <div class="act-item">1 cancha de metegol humano</div>
+          <div class="act-item">2 canchas de fútbol-tenis</div>
+          <div class="act-item">2 mesas de ping-pong</div>
+          <div class="act-item">Senderos interpretativos</div>
+          <div class="act-item">Campamentos volantes y Raid</div>
+          <div class="act-item">Laberinto Juan W. Gez</div>
+        </div>
+        <div>
+          <div class="act-col-label extra">Adicionales (con costo · requieren turno)</div>
+          <div class="act-item extra">Palestra de Escalada</div>
+          <div class="act-item extra">Tirolesa 🎉</div>
+          <div class="act-item extra">Polígono de Arquería</div>
+          <div class="act-item extra">Circuito de Puntería (gran juego)</div>
+          <div class="act-item extra">Circuito de Paint Ball</div>
+          <div class="act-item extra">Caballerizas / Corral</div>
+        </div>
+      </div>
+      <p style="font-size:13px; color:#777; margin-top:20px; font-style:italic;">💡 Las ramas deben coordinar turnos de actividades especiales con anticipación al planificar su programa.</p>
+    </div>
+  </section>
+
+  <!-- EVACUACIÓN -->
+  <section>
+    <div class="container">
+      <div class="section-label">Ante inclemencias</div>
+      <h2>Plan de evacuación</h2>
+      <p style="font-size:14px; color:#555; margin-bottom:24px;">Hay tres niveles de refugio disponibles. Nadie queda sin cobertura.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">🏠</span>
+          <div class="service-title">Refugios equipados</div>
+          <ul class="service-list">
+            <li>Cuchetas, colchones, AC y calefacción</li>
+            <li>Costo adicional al contrato base</li>
+            <li>Opción habitual para manadas</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🏡</span>
+          <div class="service-title">Departamentos</div>
+          <ul class="service-list">
+            <li>Alternativa para equipos de cocina u otros subgrupos</li>
+            <li>Costo adicional, sujeto a disponibilidad</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🏛️</span>
+          <div class="service-title">Salón principal</div>
+          <ul class="service-list">
+            <li>Disponible para la totalidad del grupo sin costo extra</li>
+            <li>Con subdivisiones internas para organizar por ramas</li>
+            <li>Caso extremo: mesas corridas, bolsa de dormir en el piso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NORMAS CLAVE -->
+  <section>
+    <div class="container">
+      <div class="section-label">Reglamento</div>
+      <h2>Lo que hay que tener en cuenta</h2>
+      <div class="rules-grid">
+        <div class="rule-item"><span class="rule-num">01</span> Listado completo de participantes 10 días antes del ingreso.</div>
+        <div class="rule-item"><span class="rule-num">02</span> Ficha médica obligatoria para cada integrante.</div>
+        <div class="rule-item"><span class="rule-num">03</span> Silencio grupal de 2:00 a 6:00 AM.</div>
+        <div class="rule-item"><span class="rule-num">04</span> Menores no salen del predio sin acompañante responsable.</div>
+        <div class="rule-item"><span class="rule-num">05</span> Velocidad máxima en vehículos: 10 km/h.</div>
+        <div class="rule-item"><span class="rule-num">06</span> Animales de compañía: carnet de vacunación al día.</div>
+        <div class="rule-item"><span class="rule-num">07</span> Fuego solo en el área de fogón asignada.</div>
+        <div class="rule-item"><span class="rule-num">08</span> Emergencias climáticas: el salón principal está disponible sin costo.</div>
+        <div class="rule-item"><span class="rule-num">09</span> No se permiten cuarzos ni estufas eléctricas. Potencia máxima: 150 W/toma.</div>
+        <div class="rule-item"><span class="rule-num">10</span> Check-out camping: 12:30 hs. Horas extra se cobran adicional.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIENTES -->
+  <section>
+    <div class="container">
+      <div class="section-label">Gestión pendiente</div>
+      <h2>Preguntas a confirmar</h2>
+      <div class="pending-list">
+        <div class="pending-item">
+          <strong>Horno pizzero</strong>
+          La Serrana evalúa sumarlo al subcampo, pero depende de si ya está comprometido con otro grupo. Confirmar antes del campamento.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Grupo Scout María Auxiliadora N° 033</div>
+    <div class="footer-contact">Calle 10 entre Av. Montevideo y Lisboa · Berisso, Buenos Aires</div>
+    <div class="footer-contact" style="margin-top:8px;">Celeste Mansi &nbsp;·&nbsp; Pablo Strelchenia &nbsp;·&nbsp; Natalia Arévalo &nbsp;·&nbsp; Julieta Montefiori</div>
+    <div style="margin-top:16px; font-size:11px; font-family:'IBM Plex Mono',monospace; opacity:.4; letter-spacing:.05em;">Documento interno de planificación · CAFINAC 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
